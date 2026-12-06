@@ -139,9 +139,12 @@ function login(){
 }
 function beliCepat(nama,harga){show('beli');layananPilih=nama;hargaPilih=harga;renderLayanan(LAYANAN_GRID);updateBar();alert('Dipilih: '+nama+' - '+fmt(harga)+' (Server '+serverAktif+')')}
 
-renderNegara(NEGARA_GRID);
-renderLayanan(LAYANAN_GRID);
-updateHeader();
-refresh();
-updateBar();
-document.getElementById('populer').innerHTML=LAYANAN_GRID.slice(0,6).map(l=>`<div class="stat" onclick="beliCepat('${l[0]}',${l[1]})"><b>${l[0]}</b><br><span class="gold">${fmt(l[1])}</span><br><small class="muted">stok tersedia • ${l[3]} pilihan harga</small></div>`).join('');
+try{
+  renderNegara(NEGARA_GRID);
+  renderLayanan(LAYANAN_GRID);
+  updateHeader();
+  refresh();
+  updateBar();
+  let pop=document.getElementById('populer');
+  if(pop) pop.innerHTML=LAYANAN_GRID.slice(0,6).map(l=>`<div class="stat" onclick="beliCepat('${l[0]}',${l[1]})"><b>${l[0]}</b><br><span class="gold">${fmt(l[1])}</span><br><small class="muted">stok tersedia • ${l[3]} pilihan harga</small></div>`).join('');
+}catch(e){ console.log('Init error:',e); }
