@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOKOSCEPAT - Verifikasi Akun Tanpa Ribet</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><div class="logo">NOKOS<span>CEPAT</span></div><div><button class="btn-outline" onclick="show('akun')">Masuk</button></div></header>
+<div class="wrap">
+<div id="beranda" class="page active">
+<h1>Verifikasi Akun<br><span class="gold">Tanpa Ribet.</span></h1>
+<p class="muted">Beli Nomor Virtual Untuk WhatsApp, Telegram, Google, TikTok, Shopee, Gojek, Instagram - OTP Masuk Otomatis.</p>
+<div class="card"><span class="badge">● Aman & Aktif</span><div class="grid3" style="margin-top:12px">
+<div class="stat"><b>251</b><small>Negara Tersedia</small></div>
+<div class="stat"><b>1.697</b><small>Layanan Tersedia</small></div>
+<div class="stat"><b id="saldoTop">Rp 0</b><small>Saldo Kamu</small></div>
+</div><p class="muted" style="margin-top:10px">Aman - Gagal = Saldo Balik Otomatis</p></div>
+<div class="card"><b>3 Langkah Cepat</b><p class="muted" style="line-height:1.9">01. Isi Saldo via QRIS<br>02. Pilih & Beli Nomor<br>03. OTP Masuk Otomatis, Tinggal Copy</p></div>
+<div class="card"><b>Beli Nomor Sekarang</b>
+<label class="muted">Server</label><select id="server"><option>V1 - Stabil</option><option>V2 - Lengkap</option><option>V3 - Murah</option></select>
+<label class="muted">Negara</label><select id="negara"><option>🇮🇩 Indonesia</option><option>🇺🇸 Amerika</option><option>🇲🇾 Malaysia</option><option>🇧🇷 Brazil</option></select>
+<label class="muted">Layanan</label><select id="layanan" onchange="updateHarga()">
+<option value="3500">WhatsApp - Rp 3.500</option><option value="2500">Telegram - Rp 2.500</option><option value="4000">Shopee - Rp 4.000</option><option value="3000">Gojek - Rp 3.000</option><option value="2800">Instagram - Rp 2.800</option><option value="3200">Facebook - Rp 3.200</option></select>
+<div class="row"><span class="muted">Harga Final</span><b class="gold" id="hargaTxt">Rp 3.500</b></div>
+<div class="row" style="margin:8px 0"><span class="muted">Stok</span><b>124 Tersedia</b></div>
+<div class="row" style="margin:8px 0"><span class="muted">Status Server</span><span class="badge">V1 Terhubung • V2 Terhubung</span></div>
+<button class="btn-gold" onclick="beliNomor()">Beli Nomor Sekarang</button><div id="hasilNomor"></div></div>
+<div class="card"><b>Layanan Populer</b><p class="muted">WhatsApp • Telegram • Instagram • Shopee • Gojek • Facebook</p><button class="btn-gold" onclick="show('saldo')">Isi Saldo Sekarang</button><br><br><button class="btn-outline" style="width:100%" onclick="show('panduan')">Lihat Panduan</button></div>
+</div>
+<div id="saldo" class="page"><h2>Isi Saldo</h2><p class="muted">Bayar via QRIS - DANA / OVO / GoPay / M-Banking. Saldo masuk otomatis.</p>
+<div class="card"><b>Pilih Nominal</b><div>
+<span class="chip" onclick="pilihNominal(10000,this)">Rp 10.000</span><span class="chip" onclick="pilihNominal(20000,this)">Rp 20.000</span><span class="chip active" onclick="pilihNominal(25000,this)">Rp 25.000</span><span class="chip" onclick="pilihNominal(50000,this)">Rp 50.000</span><span class="chip" onclick="pilihNominal(100000,this)">Rp 100.000</span><span class="chip" onclick="pilihNominal(250000,this)">Rp 250.000</span></div>
+<input id="nominal" type="number" value="25000"><p class="muted">Minimal Rp 10.000 • Maksimal Rp 5.000.000</p><button class="btn-gold" onclick="buatQR()">Buat QRIS</button><div id="qrArea"></div></div>
+<div class="card"><b>Riwayat Deposit</b><div id="riwayatDeposit"><p class="muted">Belum ada deposit.</p></div></div></div>
+<div id="riwayat" class="page"><h2>Riwayat Transaksi</h2><div class="card"><div id="riwayatOrder"><p class="muted">Belum ada transaksi. Beli nomor pertama kamu!</p></div></div></div>
+<div id="panduan" class="page"><h2>Panduan NOKOSCEPAT</h2><div class="card" style="line-height:1.9"><b>1. Daftar dengan email</b><br><span class="muted">Nama, email, password min 6 karakter.</span><br><br><b>2. Isi saldo lewat QRIS</b><br><span class="muted">Scan, saldo masuk otomatis.</span><br><br><b>3. Pilih server, negara, layanan</b><br><span class="muted">V1 Stabil, V2 Lengkap, V3 Murah.</span><br><br><b>4. Beli & tunggu OTP</b><br><span class="muted">OTP dicek otomatis tiap 3 detik.</span><br><br><b>5. Selesai / Batalkan</b><br><span class="muted">OTP tidak masuk? Klik Batal, saldo kembali 100%.</span></div><div class="card"><b class="gold">Jaminan NOKOSCEPAT</b><p class="muted">Harga final, tanpa biaya tersembunyi. Gagal = saldo balik otomatis. Nomor bersifat sekali pakai.</p></div></div>
+<div id="owner" class="page"><h2>Panel Owner</h2><div class="grid3"><div class="stat"><b>25</b><small>Customer</small></div><div class="stat"><b>Rp 135rb</b><small>Deposit Lunas</small></div><div class="stat"><b>25</b><small>Total Order</small></div></div>
+<div class="card"><b>Ringkasan Bisnis</b><p class="muted">Saldo Customer: <b class="gold">Rp 99.171</b><br>Total Penarikan / Refund: Rp 519.647<br>Pesanan Aktif: 4 • Laba Hari Ini: Rp 29.000</p></div>
+<div class="card"><b>Modal Provider</b><p>Total Saldo Terbaca: <b class="gold">Rp 63.257</b></p><p class="muted">Server V1: Rp 41.967 - Terhubung<br>Server V2: Rp 21.290 - Terhubung<br>Server V3: Rp 0 - Isi Modal</p><span class="badge-warn">⚠ Saldo V3 menipis</span></div>
+<div class="card"><b>Bantuan CS</b><p class="muted">Chat customer, balas manual. Chat >24 jam dibersihkan otomatis.</p><input placeholder="Balas chat customer..."><button class="btn-gold">Kirim Balasan</button></div></div>
+<div id="akun" class="page"><h2>Akun Saya</h2><div class="card"><b>Saldo Kamu</b><h2 class="gold" id="saldoAkun">Rp 0</h2><p class="muted">Email: user@nokoscepat.id<br>Password disimpan sebagai hash, aman.</p><label class="muted">Ganti Password Baru (min 6 karakter)</label><input type="password" placeholder="Password baru"><button class="btn-gold" onclick="alert('Password berhasil diganti! Sesi perangkat lain logout.')">Simpan Password</button></div></div>
+</div>
+<nav class="nav"><button class="active" onclick="show('beranda',this)">🏠 Beranda</button><button onclick="show('saldo',this)">💰 Isi Saldo</button><button onclick="show('riwayat',this)">🧾 Riwayat</button><button onclick="show('panduan',this)">📖 Panduan</button><button onclick="show('owner',this)">👑 Owner</button></nav>
+<script src="script.js"></script>
+</body>
+</html>
