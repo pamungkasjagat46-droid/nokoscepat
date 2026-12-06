@@ -49,4 +49,30 @@
 
 <footer><div class="logo"><div class="logo-n">N</div><b>NOKOS<span>CEPAT</span></b></div><p class="muted">Nomor virtual untuk verifikasi WhatsApp, Telegram, Instagram dan ratusan layanan lain. OTP otomatis, saldo kembali kalau gagal.</p><h3 class="foot-title">MENU</h3><div class="foot-menu"><a href="#" onclick="show('beli');return false">Beli Nomor</a><a href="#" onclick="show('riwayat');return false">Riwayat Transaksi</a><a href="#" onclick="show('saldo');return false">Isi Saldo</a><a href="#" onclick="show('cs');return false">Bantuan CS</a><a href="#" onclick="show('panduan');return false">Panduan</a><a href="#" onclick="show('owner');return false">Panel Owner</a></div><h3 class="foot-title">INFO</h3><p class="muted">Harga di situs adalah harga final yang kamu bayar — tanpa biaya tambahan.<br><br>Deposit saldo via QRIS. Saldo otomatis masuk setelah pembayaran terkonfirmasi.<br><br>Gunakan nomor sesuai aturan layanan tujuan.</p><p class="muted" style="text-align:center">© 2026 NokosCepat. Semua harga dalam Rupiah.</p></footer>
 <div class="cs-float" onclick="show('cs')">🎧<span><b>Bantuan CS</b><br><small>Balasan otomatis • 24/7</small></span></div>
-<script src="script.js"></script></body></html>
+<script src="script.js"></script>
+<script>
+// DARURAT - kalau script.js error, tombol tetap jalan
+function showDarurat(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  let el=document.getElementById(id);
+  if(el) el.classList.add('active');
+  let m=document.getElementById('menuBurger');
+  if(m) m.style.display='none';
+  window.scrollTo(0,0);
+}
+if(typeof show!=='function'){ window.show=showDarurat; }
+else{
+  let showAsli=show;
+  window.show=function(id,el){
+    try{ showAsli(id,el); }
+    catch(e){ showDarurat(id); console.log('show error, pakai darurat:',e); }
+  }
+}
+if(typeof toggleMenu!=='function'){
+  window.toggleMenu=function(){
+    let m=document.getElementById('menuBurger');
+    m.style.display=(m.style.display=='none'||m.style.display==''?'block':'none');
+  }
+}
+console.log('Index siap, show =', typeof show);
+</script></body></html>
