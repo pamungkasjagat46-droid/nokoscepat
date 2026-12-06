@@ -1,0 +1,13 @@
+<div id="beli" class="page"><h2>Beli Nomor</h2><p class="muted">Pilih server, negara, lalu layanan. Harga yang tampil adalah harga final.</p><span class="pill-saldo">Saldo Rp <span id="saldoAkun">0</span></span>
+<div class="card"><div class="sb"><b>📦 Server</b><span class="muted">3 server aktif</span></div><p class="muted">Harga tiap server otomatis mengikuti penyedia. Pakai Server V1 untuk layanan populer & hemat, Server V2 untuk katalog negara paling lengkap, dan Server V3 untuk pilihan harga terbanyak.</p>
+<div class="server active" onclick="pilihServer('V1',this)"><div class="sb"><b>📦 Server V1</b><span><span class="badge-gold">POPULER</span> <span class="cek">✔</span></span></div><small class="muted">Cepat & hemat untuk layanan populer</small></div>
+<div class="server" onclick="pilihServer('V2',this)"><div class="sb"><b>📦 Server V2</b><span class="badge-gold">LUAS</span></div><small class="muted">Pilihan negara & layanan paling lengkap</small></div>
+<div class="server" onclick="pilihServer('V3',this)"><div class="sb"><b>📦 Server V3</b><span class="badge-gold">LENGKAP</span></div><small class="muted">Katalog paling banyak & pilihan harga lebih luas</small></div></div>
+
+<div class="card"><div class="sb"><b>🌐 Negara</b><span class="muted" id="jmlNegara">251 negara</span></div><input id="cariNegara" placeholder="🔍 Cari negara... (mis. indonesia, japan)" oninput="filterNegaraGrid()"><div id="gridNegara" class="populer" style="margin-top:12px"></div></div>
+
+<div class="card"><div class="sb"><b>🛒 Layanan</b><span class="muted" id="jmlLayanan">770 layanan</span></div><input id="cariLayanan" placeholder="🔍 Cari layanan... (mis. whatsapp, telegram)" oninput="filterLayananGrid()"><div id="gridLayanan" class="populer" style="margin-top:12px"></div><p class="muted" id="layananKosong" style="display:none">Layanan tidak ditemukan.</p></div>
+
+<div id="hasilNomor"></div>
+<div style="height:80px"></div></div>
+<div id="barBeli" style="display:none;position:fixed;left:0;right:0;bottom:0;background:#1C1212;border-top:1px solid #333;padding:12px;z-index:99;max-width:520px;margin:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b id="barNama">Pilih layanan dulu</b><br><small class="muted" id="barNegara">Indonesia</small></div><div style="text-align:right"><b id="barHarga" class="gold">Rp 0</b><br><small class="muted">Saldo <span id="barSaldo">Rp 0</span></small></div><button class="btn-red" style="padding:12px 22px" onclick="beliNomorDariBar()">Beli</button></div></div>
