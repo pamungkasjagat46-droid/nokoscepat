@@ -1,0 +1,57 @@
+*{box-sizing:border-box}
+body{margin:0;background:#120A0A;color:#fff;font-family:system-ui,Arial}
+a{color:#fff;text-decoration:none}
+.gold{color:#FACC15}.green{color:#4ADE80}
+.muted{color:#A8A29E;font-size:13px;line-height:1.5}
+.top{max-width:520px;margin:auto;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#120A0A;z-index:10}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px}.logo b{color:#fff}.logo span{color:#FF2D2D}
+.logo-n{width:36px;height:36px;background:linear-gradient(135deg,#FF3B3B,#FF7A00);border-radius:10px;display:grid;place-items:center;font-size:22px;font-weight:900}
+.top-right{margin-left:auto;display:flex;gap:6px;align-items:center}
+.pill-saldo{background:#2A1A0A;border:1px solid #7A5A00;color:#FACC15;padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+.icon-btn{width:34px;height:34px;border-radius:999px;background:#1C1C1C;display:grid;place-items:center;border:1px solid #333;color:#fff}
+.menu-pills{max-width:520px;margin:auto;padding:0 14px;display:flex;flex-wrap:wrap;gap:8px}
+.menu-pills button{background:#1C1C1C;border:1px solid #2A2A2A;color:#ddd;padding:9px 13px;border-radius:999px;cursor:pointer;font-size:13px}
+.menu-pills button.active{background:#2A0A0A;border-color:#FF2D2D;color:#fff}
+.page{display:none;max-width:520px;margin:auto;padding:12px 14px 20px}
+.page.active{display:block}
+.hero{background:radial-gradient(circle at top,#3A1515,#1C1212);border:1px solid #2E1A1A;border-radius:24px;padding:18px}
+.hero h1{font-size:32px;line-height:1.1;margin:10px 0}
+.halo{letter-spacing:2px;color:#A8A29E;font-size:12px;margin:14px 0 0}
+.desc{color:#D6D3D1;line-height:1.6}
+.row-btn{display:flex;gap:10px}
+.btn-red{background:linear-gradient(90deg,#FF2D2D,#B91C1C);color:#fff;border:0;padding:14px 18px;border-radius:999px;font-weight:800;cursor:pointer;font-size:15px}
+.btn-gold{background:linear-gradient(90deg,#FDE68A,#F59E0B);color:#000;border:0;padding:14px 18px;border-radius:999px;font-weight:800;cursor:pointer;font-size:15px}
+.btn-outline{background:#2A2A2A;color:#fff;border:1px solid #444;padding:12px 16px;border-radius:999px;cursor:pointer}
+.full{width:100%;margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stat{background:#241414;border:1px solid #3A2020;border-radius:16px;padding:14px;cursor:pointer}
+.stat b{font-size:22px;display:block}
+.stat small{color:#A8A29E}
+.card{background:#1C1212;border:1px solid #2E1A1A;border-radius:20px;padding:16px;margin:12px 0}
+.card-gold{background:#241B08;border:1px solid #7A5A00;border-radius:16px;padding:14px;margin:12px 0}
+.badge{font-size:11px;padding:4px 9px;border-radius:999px;background:#3A1515;border:1px solid #FF2D2D}
+.badge-gold{background:#3A2A00;border-color:#F59E0B;color:#FACC15}
+.badge-green{background:#14532D;border-color:#22C55E;color:#4ADE80;font-size:11px;padding:4px 9px;border-radius:999px}
+.row-between{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #2A2A2A}
+.sb{display:flex;justify-content:space-between;align-items:center}
+.step{display:flex;gap:12px;margin:16px 0}
+.num{width:28px;height:28px;min-width:28px;background:#FF2D2D;border-radius:999px;display:grid;place-items:center;font-weight:800}
+.server{border:2px solid #333;border-radius:16px;padding:14px;cursor:pointer;margin:10px 0}
+.server.active{border-color:#FF2D2D;background:#3A1515}
+.populer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+label{display:block;margin:12px 0 6px;color:#D6D3D1;font-size:13px}
+input,select{width:100%;background:#0F0A0A;border:1px solid #333;color:#fff;padding:13px;border-radius:12px;margin:8px 0;font-size:15px;outline:none}
+input:focus,select:focus{border-color:#FF2D2D}
+.nom-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.nom-grid button{background:#241414;border:1px solid #3A2020;color:#fff;padding:12px 4px;border-radius:12px;cursor:pointer;font-size:13px}
+.nom-grid button.active{border-color:#FF2D2D;background:#3A1515}
+.owner-tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px}
+.owner-tabs button{white-space:nowrap;background:#1C1C1C;border:1px solid #333;color:#ddd;padding:9px 12px;border-radius:999px;cursor:pointer}
+.owner-tabs button.active{background:#7F1D1D;color:#fff}
+.chart{display:flex;align-items:end;gap:8px;height:120px;background:#0F0A0A;border-radius:12px;padding:12px}
+.chart div{flex:1;background:linear-gradient(180deg,#FF2D2D,#F59E0B);border-radius:6px 6px 0 0}
+.chat-bubble{background:#241414;padding:12px;border-radius:14px;margin:10px 0;font-size:13px;line-height:1.5}
+footer{max-width:520px;margin:20px auto 0;padding:20px 14px;border-top:1px solid #2A2A2A}
+.foot-title{color:#78716C;font-size:13px;letter-spacing:1px;margin:18px 0 8px}
+.foot-menu a{display:block;padding:7px 0;color:#D6D3D1}
+.cs-float{position:fixed;right:14px;bottom:14px;background:linear-gradient(90deg,#FF2D2D,#7F1D1D);padding:10px 14px;border-radius:999px;display:flex;gap:8px;align-items:center;font-size:13px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.6)}
