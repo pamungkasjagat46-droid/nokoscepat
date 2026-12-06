@@ -11,6 +11,13 @@ function fmt(n){return 'Rp '+n.toLocaleString('id-ID')}
 function toggleMenu(){let m=document.getElementById('menuBurger');m.style.display=(m.style.display=='none'||m.style.display==''?'block':'none')}
 function updateHeader(){
   let h=document.getElementById('headerKanan');
+  // MENU CUMA MUNCUL KALO UDAH LOGIN
+  let mp=document.getElementById('menuPills');
+  if(mp) mp.style.display=sudahLogin?'flex':'none';
+
+  // Sembunyikan / tampilkan tombol Panel Owner cuma buat admin
+  let pill=document.getElementById('btnOwnerPill');
+  ...
   if(sudahLogin){
     h.innerHTML='<div class="pill-saldo">🧾 Rp <span id="saldoTop">'+saldo.toLocaleString('id-ID')+'</span></div><button class="btn-outline" style="padding:9px 12px" onclick="logout()">↗</button><button class="btn-outline" style="padding:9px 12px;font-size:18px" onclick="toggleMenu()">☰</button>';
     document.getElementById('heroGuest').style.display='none';
