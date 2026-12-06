@@ -51,7 +51,7 @@
 <div class="cs-float" onclick="show('cs')">🎧<span><b>Bantuan CS</b><br><small>Balasan otomatis • 24/7</small></span></div>
 <script src="script.js"></script>
 <script>
-// DARURAT - kalau script.js error, tombol tetap jalan
+// DARURAT LENGKAP - bikin semua tombol jalan walau script.js error
 function showDarurat(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   let el=document.getElementById(id);
@@ -60,19 +60,94 @@ function showDarurat(id){
   if(m) m.style.display='none';
   window.scrollTo(0,0);
 }
-if(typeof show!=='function'){ window.show=showDarurat; }
-else{
-  let showAsli=show;
-  window.show=function(id,el){
-    try{ showAsli(id,el); }
-    catch(e){ showDarurat(id); console.log('show error, pakai darurat:',e); }
+window.show=function(id,el){
+  // Kunci Panel Owner
+  if(id=='owner' && localStorage.getItem('nc_admin')!=='1'){
+    alert('⛔ Panel Owner hanya untuk Admin.');
+    showDarurat('akun'); return;
   }
-}
-if(typeof toggleMenu!=='function'){
-  window.toggleMenu=function(){
-    let m=document.getElementById('menuBurger');
-    m.style.display=(m.style.display=='none'||m.style.display==''?'block':'none');
+  try{
+    // Coba pakai show asli dulu kalau ada
+    if(window._showAsli) window._showAsli(id,el);
+    else showDarurat(id);
+  }catch(e){ showDarurat(id); }
+};
+// Simpan show asli kalau ada
+if(typeof show!=='undefined' && show!==window.show){ window._showAsli=show; }
+
+window.toggleMenu=function(){
+  let m=document.getElementById('menuBurger');
+  m.style.display=(m.style.display=='none'||m.style.display==''?'block':'none');
+};
+
+// INI YANG BIKIN TOMBOL DAFTAR JALAN
+window.setLoginMode=function(mode,el){
+  let daftar=(mode=='daftar');
+  let btn=document.getElementById('btnLogin');
+  if(btn) btn.innerText=daftar?'Buat akun':'Masuk';
+  let judul=document.getElementById('judulAkun');
+  if(judul) judul.innerText=daftar?'Daftar akun baru':'Masuk ke akunmu';
+  let desc=document.getElementById('descAkun');
+  if(desc) desc.innerText=daftar?'Email dan nama harus unik. Saldo bisa diisi kapan saja lewat QRIS.':'Masuk dengan email yang kamu pakai saat daftar.';
+  ['namaLabel','namaLogin','konfirmLabel','konfirmLogin'].forEach(id=>{
+    let e=document.getElementById(id);
+    if(e) e.style.display=daftar?'block':'none';
+  });
+  document.querySelectorAll('.tabs-login button').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  console.log('Mode ganti ke:',mode);
+};
+
+// INI YANG BIKIN TOMBOL MASUK / BUAT AKUN JALAN
+window.login=function(){
+  let e=document.getElementById('emailLogin');
+  let p=document.getElementById('passLogin');
+  let namaEl=document.getElementById('namaLogin');
+  let email=e?e.value.trim():'';
+  let pass=p?p.value:'';
+  let nama=namaEl?namaEl.value.trim():'MASUK';
+  let btn=document.getElementById('btnLogin');
+  let isDaftar=btn && btn.innerText.includes('Buat akun');
+  if(!email){ alert('Isi email dulu'); return; }
+  if(!pass || pass.length<6){ alert('Password minimal 6 karakter'); return; }
+  if(isDaftar && !nama){ alert('Isi nama dulu'); return; }
+
+  // Admin
+  if(email.toLowerCase()=='admin@nokoscepat.com'){
+    if(pass!=='admin12345'){ alert('Password admin salah!'); return; }
+    localStorage.setItem('nc_admin','1');
+    localStorage.setItem('nc_nama','ADMIN');
+    alert('Selamat datang Admin! Panel Owner terbuka.');
+  }else{
+    localStorage.removeItem('nc_admin');
+    localStorage.setItem('nc_nama', nama || 'MASUK');
+    alert(isDaftar ? ('Akun berhasil dibuat! Selamat datang '+nama) : ('Berhasil masuk, '+nama));
   }
-}
-console.log('Index siap, show =', typeof show);
+  localStorage.setItem('nc_login','1');
+  // Tampilkan menu setelah login
+  let mp=document.getElementById('menuPills');
+  if(mp) mp.style.display='flex';
+  let pill=document.getElementById('btnOwnerPill');
+  if(pill) pill.style.display=localStorage.getItem('nc_admin')=='1'?'inline-block':'none';
+  let nu=document.getElementById('namaUser');
+  if(nu) nu.innerText=(localStorage.getItem('nc_nama')||'MASUK').toUpperCase();
+  let hg=document.getElementById('heroGuest');
+  if(hg) hg.style.display='none';
+  let hl=document.getElementById('heroLogin');
+  if(hl) hl.style.display='block';
+  showDarurat('home');
+};
+
+// Pas buka web, sembunyikan menu + owner kalau belum login
+(function(){
+  let sudah=localStorage.getItem('nc_login')=='1';
+  let mp=document.getElementById('menuPills');
+  if(mp) mp.style.display=sudah?'flex':'none';
+  let isAdmin=localStorage.getItem('nc_admin')=='1';
+  let pill=document.getElementById('btnOwnerPill');
+  if(pill) pill.style.display=isAdmin?'inline-block':'none';
+  let menuO=document.getElementById('btnOwnerMenu');
+  if(menuO) menuO.style.display=isAdmin?'block':'none';
+})();
+console.log('Darurat lengkap aktif');
 </script></body></html>
