@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOKOSINYOK - Nomor Virtual</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+<div class="logo"><div class="logo-n">N</div><b>NOKOSIN<span>YOK</span></b></div>
+<div class="top-right">
+<button class="pill-saldo">🧾 Rp <span id="saldoTop">0</span></button>
+<button class="icon-btn">↗</button>
+<button class="icon-btn">☰</button>
+</div>
+</header>
+
+<nav class="menu-pills">
+<button onclick="show('home',this)" class="active">🏠 Beranda</button>
+<button onclick="show('beli',this)">🛒 Beli Nomor</button>
+<button onclick="show('riwayat',this)">🕒 Riwayat Transaksi</button>
+<button onclick="show('saldo',this)">🧾 Isi Saldo</button>
+<button onclick="show('cs',this)">🎧 Bantuan CS</button>
+<button onclick="show('panduan',this)">📖 Panduan</button>
+<button onclick="show('owner',this)">👑 Panel Owner</button>
+<button onclick="show('akun',this)">masuk</button>
+</nav>
+
+<!-- ============ BERANDA ============ -->
+<div id="home" class="page active">
+<div class="hero">
+<span class="badge-green">● Aman & Aktif</span>
+<p class="halo">HALO, MASUK 👋</p>
+<h1>Verifikasi Akun <span class="gold">Tanpa Ribet</span></h1>
+<p class="desc">Nomor virtual untuk verifikasi WhatsApp, Telegram, Facebook, dan layanan lainnya. Isi saldo sekali — setiap pembelian langsung dipotong otomatis dari saldo kamu.</p>
+<div class="row-btn">
+<button class="btn-red" onclick="show('beli',document.querySelectorAll('.menu-pills button')[1])">Beli Nomor →</button>
+<button class="btn-outline" onclick="show('saldo',document.querySelectorAll('.menu-pills button')[3])">🧾 Isi Saldo</button>
+</div>
+<div class="stats">
+<div class="stat"><span>🌐</span><b>251</b><small>Negara tersedia</small></div>
+<div class="stat"><span>🛒</span><b>1.697</b><small>Layanan tersedia</small></div>
+<div class="stat"><span>🧾</span><b id="saldoHero">Rp 0</b><small>Saldo kamu</small></div>
+<div class="stat"><span>🛡️</span><b>Aman</b><small>Gagal = saldo balik</small></div>
+</div>
+</div>
+
+<div class="card-gold"><b>⏰ Aturan Batalkan & Refund</b><br><span class="muted">1. Nomor aktif 20 menit. 2. Batalkan dalam 5 menit = saldo balik. 3. Jika OTP tidak masuk, batalkan sebelum masa tunggu habis, saldo kembali otomatis.</span></div>
+
+<div class="card"><h3>Gimana Cara Kerjanya?</h3>
+<div class="step"><div class="num">01</div><div><b>Daftar & Isi Saldo</b><p class="muted">Daftar pakai email, isi saldo lewat QRIS, saldo masuk otomatis.</p></div></div>
+<div class="step"><div class="num">02</div><div><b>Pilih & Beli</b><p class="muted">Pilih server, negara, layanan. Harga yang tampil harga final.</p></div></div>
+<div class="step"><div class="num">03</div><div><b>OTP Masuk</b><p class="muted">Nomor muncul, OTP dicek otomatis tiap 3 detik. Kalau gagal, saldo balik.</p></div></div>
+</div>
+
+<div class="card"><h3>📡 Pilih Server</h3><p class="muted">Server V1 cepat untuk negara paling populer, dan Server V2/V3 punya stok negara paling lengkap.</p>
+<div class="server active" onclick="pilihServer('V1',this)"><div class="sb"><b>📋 Server V1</b><span class="badge-green">● Terhubung</span></div><small class="muted">API KirimKode • Harga normal • Stok negara populer</small><br><b>Lihat harga →</b></div>
+<div class="server" onclick="pilihServer('V2',this)"><div class="sb"><b>📋 Server V2</b><span class="badge-gold">0 Stok</span></div><small class="muted">API Ditzmesia • Stok negara paling lengkap</small></div>
+<div class="server" onclick="pilihServer('V3',this)"><div class="sb"><b>📋 Server V3</b><span class="badge-green">● Terhubung</span></div><small class="muted">Harga paling terjangkau • Stok terbatas</small></div>
+<p class="muted" id="serverInfo">Server aktif: <b>V1</b> - Harga normal</p></div>
+
+<div class="card"><div class="sb"><h3 style="margin:0">Layanan populer</h3><span class="muted">Lihat semua →</span></div><div id="populer" class="populer"></div></div>
+
+<div class="card"><div class="sb"><b>Pesanan terakhir</b><span class="muted">Semua →</span></div><div id="pesananTerakhir"><p class="muted">Belum ada pesanan. <a href="#" onclick="show('beli');return false">Beli nomor pertama</a></p></div></div>
+
+<div class="card"><div class="sb"><b>Status Server</b><span class="badge-green">● Semua Aktif</span></div>
+<div class="row-between"><span>Server V1</span><span class="badge-green">Aktif</span></div>
+<div class="row-between"><span>Server V2</span><span class="badge-green">Aktif</span></div>
+<div class="row-between"><span>Server V3</span><span class="badge-green">Aktif</span></div></div>
+
+<div class="card"><b>Pusat bantuan</b><p class="muted">Butuh bantuan? Cek panduan atau hubungi CS.</p>
+<div class="stats">
+<div class="stat">✅<br><b>Refund 100%</b><br><small class="muted">Gagal = saldo balik</small></div>
+<div class="stat">⚡<br><b>Saldo Realtime</b><br><small class="muted">QRIS otomatis</small></div>
+<div class="stat">🕐<br><b>Buka 24 Jam</b><br><small class="muted">CS otomatis</small></div>
+<div class="stat">👁️<br><b>Transparan</b><br><small class="muted">Harga final</small></div>
+</div></div>
+
+<div class="card"><b>Siap Verifikasi Akun Kamu?</b><p class="muted">Daftar gratis, isi saldo, langsung beli nomor.</p><button class="btn-red full" onclick="show('akun')">Daftar Gratis</button><button class="btn-outline full" onclick="show('akun')">Masuk</button></div>
+</div>
+
+<!-- ============ BELI NOMOR ============ -->
+<div id="beli" class="page">
+<div class="card"><h2>Beli Nomor</h2><p class="muted">Nomor virtual untuk verifikasi WhatsApp, Telegram, Instagram dan ratusan layanan lain. OTP otomatis, saldo kembali kalau gagal.</p>
+<label>Cari Negara (251 Negara)</label>
+<input id="cariNegara" placeholder="Ketik: Indonesia, USA, Brazil..." oninput="filterNegara()">
+<select id="negara"></select>
+<label>Cari Layanan (1.697 Layanan)</label>
+<input id="cariLayanan" placeholder="Ketik: WhatsApp, TikTok, PayPal..." oninput="filterLayanan()">
+<select id="layanan" onchange="updateHarga()"></select>
+<div class="row-between"><span>Harga</span><b id="hargaTxt" class="gold">Rp 0</b></div>
+<div class="row-between"><span>Saldo kamu</span><b id="saldoAkun">Rp 0</b></div>
+<button class="btn-red full" onclick="beliNomor()">Beli Nomor Sekarang</button>
+<div id="hasilNomor"></div></div>
+<div class="card-gold">✅ <b>Jaminan Saldo Kembali</b><br><span class="muted">OTP tidak masuk sebelum waktu habis, saldo kembali otomatis. Pesanan dibatalkan, saldo langsung dikembalikan.</span></div>
+</div>
+
+<!-- ============ RIWAYAT ============ -->
+<div id="riwayat" class="page">
+<h2>Riwayat Transaksi</h2><p class="muted">Klik pesanan untuk melihat nomor & OTP lagi • <span class="green">● live tiap 3 detik</span></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-outline">🧾 Riwayat deposit</button><button class="btn-outline" onclick="alert('Dimuat ulang')">↻ Muat ulang</button></div><br>
+<button class="btn-red" onclick="show('beli')">🛒 Beli nomor</button>
+<div class="card" style="text-align:center;padding:30px 16px"><div style="font-size:40px">‹/›</div><h3>Belum ada transaksi</h3><p class="muted">Nomor yang kamu beli akan muncul di sini beserta kode OTP-nya.</p><button class="btn-red" onclick="show('beli')">Beli nomor pertama</button></div>
+<div id="riwayatOrder"></div>
+</div>
+
+<!-- ============ ISI SALDO ============ -->
+<div id="saldo" class="page">
+<h2>Isi Saldo</h2><p class="muted">Ketik nominal saldo yang mau diterima, minimal Rp 10.000. Biaya layanan QRIS ditambahkan ke total pembayaran.</p>
+<div class="card"><div class="sb"><b>Nominal isi saldo</b><span class="pill-saldo">Saldo Rp <span id="saldoTop2">0</span></span></div>
+<div class="nom-grid">
+<button onclick="pilihNominal(10000,this)">Rp 10.000</button>
+<button onclick="pilihNominal(20000,this)">Rp 20.000</button>
+<button onclick="pilihNominal(50000,this)">Rp 50.000</button>
+<button onclick="pilihNominal(100000,this)">Rp 100.000</button>
+<button onclick="pilihNominal(250000,this)">Rp 250.000</button>
+<button onclick="pilihNominal(500000,this)">Rp 500.000</button>
+</div>
+<label>Atau ketik nominal sendiri</label>
+<input id="nominal" type="number" value="25000">
+<div class="sb muted"><small>Minimal Rp 10.000</small><small>Maksimal Rp 5.000.000</small></div>
+<div class="row-between"><span>Nominal deposit</span><b id="nomTxt">Rp 25.000</b></div>
+<div class="row-between"><span>Metode</span><b>⚡ QRIS otomatis</b></div>
+<div class="row-between"><span>Konfirmasi</span><b class="green">Realtime, tanpa klik konfirmasi</b></div>
+<button class="btn-gold full" onclick="buatQR()">🧾 Buat QRIS Rp <span id="btnNom">25.000</span></button>
+<div id="qrArea"></div>
+<p class="muted" style="text-align:center">Bayar pakai e-wallet atau m-banking apa pun yang mendukung QRIS.<br>Biaya layanan QRIS ditanggung pembeli dan otomatis ditambahkan ke total pembayaran.</p></div>
+<div class="card"><div class="sb"><b>Riwayat deposit</b><span class="green" style="font-size:12px">● live tiap 3 detik</span></div>
+<div id="riwayatDeposit">
+<div class="row-between"><span><b>Rp 10.000</b><br><small class="muted">15 Nov 2026, 23.52 WIB • QRIS</small></span><span class="badge">Dibatalkan</span></div>
+<div class="row-between"><span><b>Rp 10.000</b><br><small class="muted">11 Nov 2026, 03.43 WIB • QRIS</small></span><span class="badge">Kedaluarsa</span></div>
+</div></div>
+</div>
+
+<!-- ============ CS ============ -->
+<div id="cs" class="page">
+<div class="card"><h2>Bantuan CS</h2><p class="muted">Chat dengan admin. Balasan otomatis 24/7.</p>
+<div class="chat-bubble"><b>Halo! Aku asisten NokosinYok.</b><br>Aku bisa bantu soal cara beli nomor, isi saldo QRIS, OTP belum masuk, pembatalan/refund, stok, dan aturan pemakaian nomor.<br><br>Coba tanyakan hal spesifik, misalnya:<br>• Cara beli nomor<br>• OTP belum masuk<br>• Cara isi saldo<br>• Batalkan pesanan<br>• Kenapa stok kosong</div>
+<input id="chatInput" placeholder="Tulis pesan...">
+<button class="btn-red full" onclick="kirimChat()">Kirim ➤</button>
+<div id="chatOut"></div></div>
+</div>
+
+<!-- ============ PANDUAN ============ -->
+<div id="panduan" class="page">
+<h2>Panduan</h2><p class="muted">Cara beli nomor, isi saldo, dan aturan pembatalan.</p>
+<div class="card"><b>📖 Langkah demi langkah</b>
+<div class="step"><div class="num">1</div><div><b>Daftar dengan email</b><br><span class="muted">Klik Masuk, daftar pakai nama, email, dan password. Tidak perlu verifikasi tambahan.</span></div></div>
+<div class="step"><div class="num">2</div><div><b>Isi saldo lewat QRIS</b><br><span class="muted">Buka menu Isi Saldo, pilih nominal, lalu scan QRIS dengan e-wallet atau m-banking. Saldo masuk otomatis setelah pembayaran terkonfirmasi.</span></div></div>
+<div class="step"><div class="num">3</div><div><b>Pilih server, negara, layanan</b><br><span class="muted">Server V1 cepat untuk negara paling populer, dan Server V2/V3 punya stok negara paling lengkap. Server V3 paling harga terjangkau, tapi stoknya terbatas.</span></div></div>
+<div class="step"><div class="num">4</div><div><b>Beli & tunggu OTP</b><br><span class="muted">Klik Beli - saldo otomatis terpotong. Nomor muncul di halaman pesanan dan OTP dicek otomatis tiap 3 detik.</span></div></div>
+<div class="step"><div class="num">5</div><div><b>Selesai atau batalkan</b><br><span class="muted">Setelah kode masuk, tekan Selesai. Kalau OTP tidak kunjung datang, batalkan sebelum masa tunggu server 8 menit (V1) / 2 menit (V2) dan saldo kembali otomatis.</span></div></div>
+<div class="row-btn"><button class="btn-red" onclick="show('beli')">Beli nomor →</button><button class="btn-gold" onclick="show('saldo')">Isi saldo</button></div></div>
+<div class="card"><b>✅ Jaminan saldo</b><p class="muted">✔ OTP tidak masuk sebelum waktu habis, saldo kembali otomatis<br>✔ Pesanan dibatalkan, saldo langsung dikembalikan<br>✔ Pembelian gagal, saldo tidak terpotong<br>✔ Harga final, tanpa biaya tersembunyi</p></div>
+<div class="card"><b>⚠️ Aturan penting</b><p class="muted">Pembatalan baru bisa setelah 3 menit di Server V1, 2 menit di Server V2, atau 2-3 menit di Server V3.<br><br>Kirim ulang SMS hanya tersedia setelah kode pertama masuk.<br><br>Nomor sekali pakai - jangan dipakai untuk aktivitas yang melanggar aturan layanan tujuan.<br><br>Jangan bagikan kode OTP ke siapa pun, termasuk yang mengaku admin.</p></div>
+<div class="card"><b>Pertanyaan yang sering ditanya</b><p>Apa itu nokos?</p><p>Apakah harga di situs sudah final?</p><p>Berapa lama OTP masuk?</p><p>Kalau OTP tidak masuk bagaimana?</p><p>Nomor bisa dipakai berapa kali?</p><p>Kenapa stok di suatu negara kosong?</p><p>Apakah saldo bisa hangus?</p></div>
+</div>
+
+<!-- ============ PANEL OWNER ============ -->
+<div id="owner" class="page">
+<div class="card"><span class="pill-saldo">👑 OWNER ONLY</span><h2>Panel Owner</h2><p class="muted">Monitoring customer, transaksi, deposit, dan modal penyedia. Saldo provider dicek langsung dari API-nya.</p>
+<div style="display:flex;gap:8px"><span class="badge-green">● Live - 3 detik</span><button class="btn-outline" style="width:auto">↻ Muat ulang</button></div><br>
+<div class="owner-tabs">
+<button class="active" onclick="showTab('tabRingkasan',this)">📊 Ringkasan</button>
+<button onclick="showTab('tabCustomer',this)">👥 Customer</button>
+<button onclick="showTab('tabTransaksi',this)">🧾 Transaksi</button>
+<button onclick="showTab('tabDeposit',this)">💰 Deposit</button>
+<button onclick="showTab('tabModal',this)">🔗 Modal Provider</button>
+<button onclick="showTab('tabCS',this)">🎧 Bantuan CS</button>
+<button onclick="showTab('tabAkun',this)">👤 Akun</button>
+</div>
+
+<div id="tabRingkasan">
+<div class="stats" style="margin-top:12px">
+<div class="stat"><small class="muted">CUSTOMER</small><b>25</b><small class="muted">25 total</small></div>
+<div class="stat"><small class="muted">SALDO CUSTOMER</small><b>Rp 99.171</b></div>
+<div class="stat"><small class="muted">DEPOSIT LUNAS</small><b>Rp 135.000</b></div>
+<div class="stat"><small class="muted">TOTAL PENJUALAN</small><b>Rp 63.221</b></div>
+<div class="stat"><small class="muted">PESANAN AKTIF</small><b>4</b></div>
+<div class="stat"><small class="muted">TOTAL ORDER</small><b>25</b></div>
+<div class="stat"><small class="muted">REFUND</small><b>Rp 519.647</b></div>
+<div class="stat"><small class="muted">LABA KOTOR</small><b>Rp 29.511</b></div>
+</div>
+<div class="card"><b>⚠️ Perlu perhatian</b><p class="muted">• 14 refund dalam 7 jam terakhir (total Rp 25.448)<br>• 11 refund di Server V2 — segera cek modal<br>• Saldo Ditzmesia tinggal Rp 0 — segera isi modal</p></div>
+<div class="card"><b>Penjualan & laba per hari</b><p class="muted">7 hari • 14 hari • 30 hari</p><div class="chart"><div style="height:30%"></div><div style="height:60%"></div><div style="height:45%"></div><div style="height:80%"></div><div style="height:55%"></div><div style="height:95%"></div><div style="height:40%"></div></div><p class="muted">🔴 Penjualan • 🟡 Laba • 25 pesanan (14 hari)</p></div>
+<div class="card"><b>Saldo modal penyedia</b><div class="row-between"><span>Server V1<br><small class="muted">API KirimKode</small></span><b>Rp 41.967</b></div><div class="row-between"><span>Server V2<br><small class="muted">API Ditzmesia</small></span><b>Rp 21.290</b></div></div>
+<div class="card"><b>Customer paling aktif</b><div class="row-between"><span>C • Customer 1</span><b>Rp 19.922</b></div><div class="row-between"><span>F • Customer 2</span><b>Rp 9.048</b></div><div class="row-between"><span>G • Customer 3</span><b>Rp 7.930</b></div></div>
+<div class="card"><b>Pesanan per server</b><div class="row-between"><span>V1 • KirimKode • 25 order</span><b>Rp 46.249</b></div><div class="row-between"><span>V3 • 19 order</span><b>Rp 16.972</b></div></div>
+<div class="card"><b>Layanan terlaris</b><div class="row-between"><span>WhatsApp</span><b>18x</b></div><div class="row-between"><span>Shopee</span><b>6x</b></div><div class="row-between"><span>Gojek</span><b>1x</b></div></div>
+<div class="row-btn"><button class="btn-outline">⬇ Export Transaksi</button><button class="btn-outline">⬇ Export Deposit</button></div>
+</div>
+
+<div id="tabCustomer" style="display:none"><div class="card"><b>Customer terdaftar</b><p class="muted">Gunakan tombol + untuk menambah saldo manual.</p><input placeholder="🔍 Cari nama atau email"><div id="listCustomer"><div class="row-between"><span><b>Customer 1</b><br><small class="muted">customer1@email.com</small></span><span><b>Rp 19.922</b><br><small class="muted">49 order • Rp 78.000</small></span></div><div class="row-between"><span><b>Customer 2</b><br><small class="muted">customer2@email.com</small></span><span><b>Rp 9.048</b><br><small class="muted">3 order • Rp 9.952</small></span></div></div><p class="muted">1-20 dari 25 customer • Halaman 1 dari 2</p></div><div class="card"><b>Riwayat penyesuaian saldo</b><div class="row-between"><span>Test<br><small class="muted">10 Nov 2026</small></span><b class="green">+Rp 10.000</b></div></div></div>
+
+<div id="tabTransaksi" style="display:none"><div class="card"><b>Transaksi / Order</b><div class="row-between"><span>WhatsApp<br><small class="muted">Customer • Rp 4.444</small></span><span class="badge">Selesai</span></div></div></div>
+
+<div id="tabDeposit" style="display:none"><div class="card"><b>Deposit saldo</b><p class="muted">18 tampil • 12 lunas • 0 pending • 6 total</p><div id="listDeposit"><div class="row-between"><span>customer@email.com<br><small class="muted">QRIS • 05 Des 2026</small></span><span><b>Rp 10.000</b> <span class="badge-green">Masuk</span></span></div></div></div></div>
+
+<div id="tabModal" style="display:none">
+<div class="card"><b>🔗 Saldo modal provider</b><p class="muted">Angka diambil langsung dari API penyedia. Bukan estimasi dan bukan data demo.</p><span class="badge-green">● Realtime - cek tiap 10 detik</span><span class="badge">↻ Cek sekarang</span><hr><small class="muted">TOTAL SALDO TERBACA</small><h2 style="font-size:26px;margin:4px 0">Rp 41.967</h2><small class="muted">Terakhir dicek 11.46.00</small></div>
+<div class="card"><div class="sb"><b>📋 Server V1</b><span class="badge-green">Terhubung</span></div><small class="muted">API KirimKode</small><h3>Rp 41.967</h3><small class="muted">Saldo real Server V1</small></div>
+<div class="card"><div class="sb"><b>📋 Server V2</b><span class="badge-gold">Gangguan</span></div><small class="muted">API Ditzmesia</small><p>---<br><small class="muted">HTTP 500</small></p></div>
+<div class="card-gold">⚠️ Server V1 tinggal Rp 41.967. Isi modal supaya pembelian nomor tidak gagal.</div>
+</div>
+
+<div id="tabCS" style="display:none"><div class="card"><b>Kotak masuk CS</b><p class="muted">Pesan customer masuk otomatis. Kamu bisa membalas manual kapan pun - balasan langsung muncul di chat mereka. Chat yang lebih lama dari 24 jam dibersihkan otomatis.</p><span class="green">● Live - 3 detik</span><div class="chat-bubble"><b>← Haji</b> <span class="badge">Balas manual</span><br><b>Saldo saya terpotong</b><p class="muted">Halo! Aku asisten NokosinYok. Aku bisa bantu soal cara beli nomor, isi saldo QRIS, OTP belum masuk...</p><button class="btn-outline">Batalkan pesanan</button></div><div class="chat-bubble" style="background:#7F1D1D;text-align:right">Saldonya sudah kembali apa belum?<br><small>DIKIRIM ADMIN</small></div><input placeholder="Balas sebagai admin..."><button class="btn-red full">Kirim ➤</button></div></div>
+
+<div id="tabAkun" style="display:none">
+<div class="card"><b>🔗 Ubah password</b><p class="muted">Masukkan password lama untuk verifikasi, lalu tentukan password baru.</p><label>Password saat ini</label><input type="password" placeholder="🔒 Password yang sekarang"><label>Password baru</label><input type="password" placeholder="🔒 Minimal 6 karakter"><label>Konfirmasi password baru</label><input type="password" placeholder="🔒 Ulangi password baru"><div class="row-btn"><button class="btn-red">🔗 Simpan password baru</button><button class="btn-outline">Bersihkan</button></div></div>
+<div class="card"><b>👤 Akun owner</b><p><b>masuk@gmail.com</b><br><span class="muted">masuk</span></p></div>
+<div class="card" style="background:#2A1E0A"><b>🔒 Keamanan</b><p class="muted">• Password disimpan sebagai hash, bukan teks asli.<br>• Setelah diganti, semua sesi login lain otomatis keluar.<br>• Sesi di perangkat ini tetap aktif.<br>• Gunakan 12+ karakter dan jangan pakai password yang sama di tempat lain.</p></div>
+</div>
+</div>
+</div>
+
+<!-- ============ AKUN / LOGIN ============ -->
+<div id="akun" class="page">
+<div class="card"><p class="muted" style="letter-spacing:2px">NOKOSINYOK</p><h2>Masuk ke akunmu</h2><p class="muted">Masuk dengan email yang kamu pakai saat daftar.</p>
+<div class="row-btn"><button class="btn-red" id="btnMasukTab" onclick="setLoginMode('masuk',this)">Masuk</button><button class="btn-outline" onclick="setLoginMode('daftar',this)">Daftar</button></div><br>
+<label>Email</label><input id="emailLogin" placeholder="✉️ nama@email.com">
+<label>Password</label><input type="password" id="passLogin" placeholder="🔒 Minimal 6 karakter">
+<label id="namaLabel" style="display:none">Nama</label><input id="namaLogin" placeholder="Nama kamu" style="display:none">
+<button class="btn-red full" onclick="login()" id="btnLogin">Masuk</button>
+<p class="muted" style="text-align:center">Dengan masuk, kamu setuju memakai nomor sesuai aturan layanan tujuan. Nomor bersifat sekali pakai.</p></div>
+</div>
+
+<footer>
+<div class="logo"><div class="logo-n">N</div><b>NOKOSIN<span>YOK</span></b></div>
+<p class="muted">Nomor virtual untuk verifikasi WhatsApp, Telegram, Instagram dan ratusan layanan lain. OTP otomatis, saldo kembali kalau gagal.</p>
+<h3 class="foot-title">MENU</h3><div class="foot-menu"><a href="#" onclick="show('beli');return false">Beli Nomor</a><a href="#" onclick="show('riwayat');return false">Riwayat Transaksi</a><a href="#" onclick="show('saldo');return false">Isi Saldo</a><a href="#" onclick="show('cs');return false">Bantuan CS</a><a href="#" onclick="show('panduan');return false">Panduan</a><a href="#" onclick="show('owner');return false">Panel Owner</a></div>
+<h3 class="foot-title">INFO</h3><p class="muted">Harga di situs adalah harga final yang kamu bayar — tanpa biaya tambahan.<br><br>Deposit saldo via QRIS. Saldo otomatis masuk setelah pembayaran terkonfirmasi.<br><br>Gunakan nomor sesuai aturan layanan tujuan.</p>
+<p class="muted" style="text-align:center">© 2026 NokosinYok. Semua harga dalam Rupiah.</p>
+</footer>
+
+<a class="cs-float" href="#" onclick="show('cs');return false">🎧 <span><b>Bantuan CS</b><br><small>Balasan otomatis • 24/7</small></span> ✕</a>
+
+<script src="script.js"></script>
+</body>
+</html>
